@@ -4,13 +4,8 @@ set -eu -o pipefail
 cd $APP_ROOT
 
 # Create required composer.json and composer.lock files.
-if [ -z "${PROJECT:-}" ]; then
-    PROJECT=drupal/recommended-project
-    PROJECT_VERSION=":^11"
-else
-    PROJECT_VERSION=
-fi
-composer create-project --no-install "$PROJECT$PROJECT_VERSION"
+PROJECT=drupal/recommended-project
+composer create-project --no-install ${PROJECT}:^11
 cp -r ${PROJECT#*/}/* ./
 rm -rf ${PROJECT#*/}
 
